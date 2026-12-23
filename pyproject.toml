@@ -1,0 +1,71 @@
+[project]
+name = "vulnerability"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "jupyter>=1.1.1",
+    "nbconvert>=7.17.1",
+    "httpx>=0.28.1",
+    "numpy==2.2.3",
+    "packaging==24.2",
+    "pandas==2.2.3",
+    "polars>=1.44.2",
+    "pre-commit>=4.6.0",
+    "python-dateutil==2.9.0.post0",
+    "pytz==2025.1",
+    "ruff>=0.15.12",
+    "six==1.17.0",
+    "tzdata==2025.1",
+    "litellm>=1.114.0",
+    "cortex-devkit>=0.5.3",
+    "google-adk>=2.17.0",
+]
+
+[dependency-groups]
+dev = [
+    "exceptiongroup==1.2.2",
+    "iniconfig==2.0.0",
+    "pluggy==1.5.0",
+    "pytest==8.3.4",
+    "tomli==2.2.1",
+]
+
+
+[[tool.uv.index]]
+name = "sar"
+url = "https://artefacts.lloydsbanking.cloud/repository/pypi-osg-proxy/simple"
+trusted-host = ["artefacts.lloydsbanking.cloud"]
+default = true
+
+# Internal index hosting cortex-devkit; explicit so it is only used for packages pinned below.
+[[tool.uv.index]]
+name = "innersource-gentex"
+url = "https://artefacts.lloydsbanking.cloud/repository/innersource-anlaip_gentex-python/simple/"
+explicit = true
+
+[tool.uv.sources]
+cortex-devkit = { index = "innersource-gentex" }
+
+[tool.ruff]
+line-length = 100
+# Exploratory notebooks are not production code.
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+# src/ has no __init__.py; name modules from the repo root (src.api...) to match the imports.
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+pythonpath = [".", "src"]
+addopts = "-v --cov=psni_api.core --cov=psni_api.services --cov=psni_api.api --cov=psni_training --cov=utilities --cov-report=term-missing"
