@@ -4,14 +4,14 @@ import uuid
 
 from pathlib import Path
 
-from multi_turn import (
+from scripts.multi_turn import (
     execute_turn,
     session_service,
     APP_NAME,
     USER_ID
 )
 
-from feedback_schema import HumanFeedback
+from scripts.feedback_schema import HumanFeedback
 
 
 BASE_DIR = Path(__file__).resolve().parent
