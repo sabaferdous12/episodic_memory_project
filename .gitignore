@@ -1,2 +1,11 @@
-*.pyc
+.env
+.venv/
+venv/
 __pycache__/
+*.pyc
+.DS_Store
+.adk/
+traces/
+vector_index/
+episodic_memory.json
+episodic_memory_backup.json
