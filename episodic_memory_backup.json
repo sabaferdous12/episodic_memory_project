@@ -1,0 +1,68 @@
+[
+    {
+        "memory_id": "ac0da032-73cd-4559-8ed6-8e1006ac68ba",
+        "source_trace_id": "dbfbbcaf-d05a-49ad-aea3-005d19a5452d",
+        "category": "duplicate_payment",
+        "situation": "Customer reported a possible duplicate payment",
+        "observations": [
+            "Relevant procedure retrieved",
+            "2 transactions retrieved",
+            "2 settled transactions",
+            "Repeated payment reference identified"
+        ],
+        "actions": [
+            "retrieve_policy",
+            "get_customer_transactions"
+        ],
+        "decision": "RECOMMEND_REFUND",
+        "outcome": "verified_success",
+        "lesson": "Verify settlement status, merchant, amount and matching payment references before recommending a duplicate payment refund.",
+        "policy_version": "1.0",
+        "duration_seconds": 15.573,
+        "memory_status": "active",
+        "created_at": "2026-12-28T14:20:10.438086Z"
+    },
+    {
+        "memory_id": "7e504e6a-3b27-4aac-9ece-0cc103587879",
+        "source_trace_id": "93a8d4e5-3ca0-43ea-b3b5-305caaaa328f",
+        "category": "duplicate_payment",
+        "situation": "Customer reported a possible duplicate payment",
+        "observations": [
+            "1 transactions retrieved",
+            "1 settled transactions",
+            "Relevant procedure retrieved"
+        ],
+        "actions": [
+            "get_customer_transactions",
+            "retrieve_policy"
+        ],
+        "decision": "MANUAL_REVIEW",
+        "outcome": "verified_success",
+        "lesson": "A single matching transaction does not establish a duplicate payment.",
+        "policy_version": "1.0",
+        "duration_seconds": 23.552,
+        "memory_status": "active",
+        "created_at": "2026-12-28T14:20:10.439270Z"
+    },
+    {
+        "memory_id": "e095c2bc-73f8-4f3c-9df1-048c8ee7045a",
+        "source_trace_id": "16dade54-696b-47e0-b26b-a13d86c21123",
+        "category": "duplicate_payment",
+        "situation": "Customer reported a possible duplicate payment",
+        "observations": [
+            "Relevant procedure retrieved",
+            "Customer evidence unavailable"
+        ],
+        "actions": [
+            "retrieve_policy",
+            "get_customer_transactions"
+        ],
+        "decision": "MANUAL_REVIEW",
+        "outcome": "verified_success",
+        "lesson": "Missing customer evidence requires additional investigation.",
+        "policy_version": "1.0",
+        "duration_seconds": 11.264,
+        "memory_status": "active",
+        "created_at": "2026-12-28T14:20:10.442113Z"
+    }
+]

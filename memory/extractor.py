@@ -1,5 +1,7 @@
 from .schema import EpisodicMemory
-
+from .feature_extractor import (
+    extract_features_from_trace
+)
 
 def extract_experience(trace: dict) -> EpisodicMemory:
 
@@ -89,6 +91,8 @@ def extract_experience(trace: dict) -> EpisodicMemory:
                         "Relevant procedure retrieved"
                     )
 
+    evidence_features = extract_features_from_trace(trace)
+
     return EpisodicMemory(
         source_trace_id=trace["trace_id"],
 
@@ -99,6 +103,8 @@ def extract_experience(trace: dict) -> EpisodicMemory:
         observations=observations,
 
         actions=actions,
+
+        evidence_features=evidence_features,
 
         decision=decision,
 

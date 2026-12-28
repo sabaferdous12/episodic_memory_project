@@ -16,9 +16,17 @@ class EpisodicMemory(BaseModel):
 
     situation: str
 
-    observations: list[str] = Field(default_factory=list)
+    observations: list[str] = Field(
+        default_factory=list
+    )
 
-    actions: list[str] = Field(default_factory=list)
+    actions: list[str] = Field(
+        default_factory=list
+    )
+
+    evidence_features: dict = Field(
+        default_factory=dict
+    )
 
     decision: str
 
