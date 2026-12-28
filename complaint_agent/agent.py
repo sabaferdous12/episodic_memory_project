@@ -68,5 +68,7 @@ root_agent = Agent(
         get_transactions,
         get_customer_notes,
         get_call_history
-    ]
-)
+    ],
+    output_key="latest_investigation"
+
+) 

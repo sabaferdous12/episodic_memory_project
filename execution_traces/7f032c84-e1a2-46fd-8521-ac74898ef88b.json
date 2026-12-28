@@ -1,0 +1,108 @@
+{
+    "case_id": "CASE_001",
+    "session_id": "7f032c84-e1a2-46fd-8521-ac74898ef88b",
+    "timestamp": "2026-12-23T15:18:12.189274+00:00",
+    "agent_name": "complaint_investigator",
+    "complaint": "\n    My customer ID is C001.\n    Someone from your bank told me that\n    I would not have to pay the £25 charge.\n    Please investigate.\n    ",
+    "events": [
+        {
+            "event_id": "a96249af-a9c0-456b-9e28-82f89e2ea0c5",
+            "invocation_id": "e-fa67a6be-3698-48f8-bb5f-bddc2dad04a9",
+            "author": "complaint_investigator",
+            "timestamp": 1798039097.469573,
+            "tool_calls": [
+                {
+                    "call_id": "call_12947004014021751241",
+                    "name": "get_transactions",
+                    "arguments": {
+                        "customer_id": "C001"
+                    }
+                },
+                {
+                    "call_id": "call_12947004014021754054",
+                    "name": "get_call_history",
+                    "arguments": {
+                        "customer_id": "C001"
+                    }
+                },
+                {
+                    "call_id": "call_12947004014021752771",
+                    "name": "get_customer_notes",
+                    "arguments": {
+                        "customer_id": "C001"
+                    }
+                }
+            ],
+            "tool_responses": []
+        },
+        {
+            "event_id": "fd45a516-8249-4f15-8005-8d041c4d6710",
+            "invocation_id": "e-fa67a6be-3698-48f8-bb5f-bddc2dad04a9",
+            "author": "complaint_investigator",
+            "timestamp": 1798039097.4765399,
+            "tool_calls": [],
+            "tool_responses": [
+                {
+                    "call_id": "call_12947004014021751241",
+                    "name": "get_transactions",
+                    "result": {
+                        "status": "success",
+                        "transactions": [
+                            {
+                                "transaction_id": "T001",
+                                "date": "2026-12-10",
+                                "description": "Late payment fee",
+                                "amount_gbp": 25.0
+                            }
+                        ]
+                    }
+                },
+                {
+                    "call_id": "call_12947004014021754054",
+                    "name": "get_call_history",
+                    "result": {
+                        "status": "success",
+                        "calls": [
+                            {
+                                "call_id": "CALL001",
+                                "date": "2026-12-05",
+                                "transcript": "Adviser confirmed that the upcoming £25 late payment fee would be waived."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "call_id": "call_12947004014021752771",
+                    "name": "get_customer_notes",
+                    "result": {
+                        "status": "success",
+                        "notes": [
+                            {
+                                "note_id": "N001",
+                                "date": "2026-12-05",
+                                "note": "Customer contacted support regarding fees."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "event_id": "b6b93362-2e77-4461-b917-1a715001d559",
+            "invocation_id": "e-fa67a6be-3698-48f8-bb5f-bddc2dad04a9",
+            "author": "complaint_investigator",
+            "timestamp": 1798039105.419307,
+            "tool_calls": [],
+            "tool_responses": []
+        }
+    ],
+    "tools_called": [
+        "get_transactions",
+        "get_call_history",
+        "get_customer_notes"
+    ],
+    "final_response": "Customer ID: C001\n\nComplaint summary: The customer states an adviser previously promised that they would not have to pay a £25 charge, and is disputing the fee.\n\nTools used:\n- get_transactions\n- get_call_history\n- get_customer_notes\n\nEvidence retrieved:\n- Transaction record: £25.00 Late payment fee charged on 2026-12-10 (Transaction ID: T001).\n- Call transcript record: On 2026-12-05, an adviser confirmed that the upcoming £25 late payment fee would be waived (Call ID: CALL001).\n- Account note record: On 2026-12-05, documented that the customer contacted support regarding fees (Note ID: N001).\n\nEvidence references:\n- T001 (Transaction)\n- CALL001 (Call transcript)\n- N001 (Customer note)\n\nMissing evidence:\n- None identified.\n\nInvestigation findings:\nThe customer's allegation is substantiated by bank records. On 2026-12-05 (CALL001), a bank adviser explicitly confirmed that the upcoming £25 late payment fee would be waived. Despite this documented commitment, the £25 fee was applied to the account on 2026-12-10 (T001) and has not yet been refunded or reversed.\n\nRecommended next action:\nProcess a refund/waiver of the £25 late payment fee (T001) in accordance with the verbal commitment documented in CALL001, notify the customer once completed, and update the account notes.\n\nHuman review required: Yes (to approve and execute the £25 fee refund/waiver).",
+    "human_feedback": null,
+    "execution_status": "completed",
+    "latency_seconds": 13.232
+}
