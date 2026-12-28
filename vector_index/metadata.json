@@ -1,0 +1,18 @@
+{
+    "model": "gemini-embedding-2",
+    "dimension": 768,
+    "records": [
+        {
+            "memory_id": "ac0da032-73cd-4559-8ed6-8e1006ac68ba",
+            "embedding_text": "Category: duplicate_payment. Situation: Customer reported a possible duplicate payment. Evidence: 2 settled transactions. 2 transactions retrieved. Relevant procedure retrieved. Repeated payment reference identified."
+        },
+        {
+            "memory_id": "7e504e6a-3b27-4aac-9ece-0cc103587879",
+            "embedding_text": "Category: duplicate_payment. Situation: Customer reported a possible duplicate payment. Evidence: 1 settled transactions. 1 transactions retrieved. Relevant procedure retrieved."
+        },
+        {
+            "memory_id": "e095c2bc-73f8-4f3c-9df1-048c8ee7045a",
+            "embedding_text": "Category: duplicate_payment. Situation: Customer reported a possible duplicate payment. Evidence: Customer evidence unavailable. Relevant procedure retrieved."
+        }
+    ]
+}
