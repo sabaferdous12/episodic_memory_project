@@ -1,0 +1,214 @@
+{
+    "trace_id": "93a8d4e5-3ca0-43ea-b3b5-305caaaa328f",
+    "session_id": "bed6e6b6-8899-49de-816a-36636d3d711a",
+    "timestamp": "2026-12-28T13:29:29.708838+00:00",
+    "query": "My customer ID is C002. Amazon has charged me twice for £65. Please investigate.",
+    "events": [
+        {
+            "event_id": "4ce82348-a479-4027-a7e1-b762beb5b916",
+            "invocation_id": "e-38768476-d83a-49b3-be35-88124181f6db",
+            "agent": "FactFindingAgent",
+            "timestamp": 1798464571.381647,
+            "elapsed_seconds": 1.673,
+            "tool_calls": [
+                {
+                    "call_id": "call_9010987312849586799",
+                    "tool_name": "get_customer_transactions",
+                    "arguments": {
+                        "customer_id": "C002"
+                    }
+                }
+            ],
+            "tool_responses": [],
+            "state_changes": {},
+            "text": [],
+            "error": null
+        },
+        {
+            "event_id": "31d9125a-7f95-44fd-ae41-0af74af9070f",
+            "invocation_id": "e-38768476-d83a-49b3-be35-88124181f6db",
+            "agent": "FactFindingAgent",
+            "timestamp": 1798464571.382473,
+            "elapsed_seconds": 1.674,
+            "tool_calls": [],
+            "tool_responses": [
+                {
+                    "call_id": "call_9010987312849586799",
+                    "tool_name": "get_customer_transactions",
+                    "result": {
+                        "status": "success",
+                        "customer_id": "C002",
+                        "transactions": [
+                            {
+                                "transaction_id": "T201",
+                                "merchant": "Amazon",
+                                "amount": 65.0,
+                                "date": "2026-12-16",
+                                "payment_reference": "PAY002",
+                                "status": "settled"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "state_changes": {},
+            "text": [],
+            "error": null
+        },
+        {
+            "event_id": "6b275cfe-2618-4fe5-a176-863e21316e68",
+            "invocation_id": "e-38768476-d83a-49b3-be35-88124181f6db",
+            "agent": "KnowledgeAgent",
+            "timestamp": 1798464571.4809458,
+            "elapsed_seconds": 1.772,
+            "tool_calls": [
+                {
+                    "call_id": "call_6861167793384840177",
+                    "tool_name": "retrieve_policy",
+                    "arguments": {
+                        "complaint_type": "duplicate_payment"
+                    }
+                }
+            ],
+            "tool_responses": [],
+            "state_changes": {},
+            "text": [],
+            "error": null
+        },
+        {
+            "event_id": "b208464e-0911-4246-be3a-12270a51742a",
+            "invocation_id": "e-38768476-d83a-49b3-be35-88124181f6db",
+            "agent": "KnowledgeAgent",
+            "timestamp": 1798464571.482133,
+            "elapsed_seconds": 1.773,
+            "tool_calls": [],
+            "tool_responses": [
+                {
+                    "call_id": "call_6861167793384840177",
+                    "tool_name": "retrieve_policy",
+                    "result": {
+                        "status": "success",
+                        "policy": {
+                            "policy_id": "POL001",
+                            "policy_version": "1.0",
+                            "rules": [
+                                "Both payments must be settled.",
+                                "Payment references must match.",
+                                "Merchant and amount must match.",
+                                "Only one duplicate amount may be refunded.",
+                                "Refunds require approval before execution."
+                            ]
+                        }
+                    }
+                }
+            ],
+            "state_changes": {},
+            "text": [],
+            "error": null
+        },
+        {
+            "event_id": "4429ff27-bbed-477f-95c3-1817c3281e3e",
+            "invocation_id": "e-38768476-d83a-49b3-be35-88124181f6db",
+            "agent": "KnowledgeAgent",
+            "timestamp": 1798464573.2471669,
+            "elapsed_seconds": 3.539,
+            "tool_calls": [],
+            "tool_responses": [],
+            "state_changes": {
+                "policy_information": "The complaint category has been identified as a duplicate payment. Here are the relevant policy details:\n\n* **Policy ID:** POL001\n* **Policy Version:** 1.0\n* **Relevant Rules:**\n  * Both payments must be settled.\n  * Payment references must match.\n  * Merchant and amount must match.\n  * Only one duplicate amount may be refunded.\n  * Refunds require approval before execution."
+            },
+            "text": [
+                "The complaint category has been identified as a duplicate payment. Here are the relevant policy details:\n\n* **Policy ID:** POL001\n* **Policy Version:** 1.0\n* **Relevant Rules:**\n  * Both payments must be settled.\n  * Payment references must match.\n  * Merchant and amount must match.\n  * Only one duplicate amount may be refunded.\n  * Refunds require approval before execution."
+            ],
+            "error": null
+        },
+        {
+            "event_id": "006699e8-d2c9-4ce5-b188-f9ba8de4b521",
+            "invocation_id": "e-38768476-d83a-49b3-be35-88124181f6db",
+            "agent": "FactFindingAgent",
+            "timestamp": 1798464574.009417,
+            "elapsed_seconds": 4.301,
+            "tool_calls": [],
+            "tool_responses": [],
+            "state_changes": {
+                "customer_evidence": "### Customer Transaction Evidence Report\n\n**Customer ID:** C002\n\n#### Retrieved Transactions:\n* **Transaction ID:** T201\n  * **Merchant:** Amazon\n  * **Amount:** £65.00\n  * **Date:** 2026-12-16\n  * **Payment Reference:** PAY002\n  * **Payment Status:** settled\n\n---\n\n#### Missing Information:\n* **Second Charge:** Only one transaction of £65.00 from Amazon was found on record. There is no evidence in the current transaction records of a second charge of £65.00."
+            },
+            "text": [
+                "### Customer Transaction Evidence Report\n\n**Customer ID:** C002\n\n#### Retrieved Transactions:\n* **Transaction ID:** T201\n  * **Merchant:** Amazon\n  * **Amount:** £65.00\n  * **Date:** 2026-12-16\n  * **Payment Reference:** PAY002\n  * **Payment Status:** settled\n\n---\n\n#### Missing Information:\n* **Second Charge:** Only one transaction of £65.00 from Amazon was found on record. There is no evidence in the current transaction records of a second charge of £65.00."
+            ],
+            "error": null
+        },
+        {
+            "event_id": "c0016f3d-d19c-4db4-ab56-b79f6a5eb84e",
+            "invocation_id": "e-38768476-d83a-49b3-be35-88124181f6db",
+            "agent": "AnalysisAgent",
+            "timestamp": 1798464590.4112918,
+            "elapsed_seconds": 20.703,
+            "tool_calls": [],
+            "tool_responses": [],
+            "state_changes": {
+                "analysis_result": "### 1. Evidence Summary\n* **Customer ID:** C002\n* **Customer Claim:** Charged twice by Amazon for £65.00.\n* **Retrieved Transactions:**\n  * **Transaction ID:** T201\n  * **Merchant:** Amazon\n  * **Amount:** £65.00\n  * **Date:** 2026-12-16\n  * **Payment Reference:** PAY002\n  * **Payment Status:** settled\n\n---\n\n### 2. Policy Requirements\nUnder Policy **POL001** (Version 1.0) for duplicate payments:\n1. Both payments must be settled.\n2. Payment references must match.\n3. Merchant and amount must match.\n4. Only one duplicate amount may be refunded.\n5. Refunds require approval before execution.\n\n---\n\n### 3. Matching and Non-Matching Conditions\n* **Matching Conditions:**\n  * Transaction T201 is settled with merchant Amazon for the amount of £65.00.\n* **Non-Matching / Unverifiable Conditions:**\n  * **Both payments settled:** Cannot be satisfied because a second transaction is not present.\n  * **Payment references match:** Cannot be evaluated without a second transaction reference.\n  * **Merchant and amount match:** Cannot be evaluated without a second transaction to compare against.\n\n---\n\n### 4. Missing Information\n* Evidence of a second charge: Only a single transaction (T201) of £65.00 from Amazon appears in the customer's transaction records. There is no record or documentation of a second transaction.\n\n---\n\n### 5. Final Finding\n**INSUFFICIENT_EVIDENCE**"
+            },
+            "text": [
+                "### 1. Evidence Summary\n* **Customer ID:** C002\n* **Customer Claim:** Charged twice by Amazon for £65.00.\n* **Retrieved Transactions:**\n  * **Transaction ID:** T201\n  * **Merchant:** Amazon\n  * **Amount:** £65.00\n  * **Date:** 2026-12-16\n  * **Payment Reference:** PAY002\n  * **Payment Status:** settled\n\n---\n\n### 2. Policy Requirements\nUnder Policy **POL001** (Version 1.0) for duplicate payments:\n1. Both payments must be settled.\n2. Payment references must match.\n3. Merchant and amount must match.\n4. Only one duplicate amount may be refunded.\n5. Refunds require approval before execution.\n\n---\n\n### 3. Matching and Non-Matching Conditions\n* **Matching Conditions:**\n  * Transaction T201 is settled with merchant Amazon for the amount of £65.00.\n* **Non-Matching / Unverifiable Conditions:**\n  * **Both payments settled:** Cannot be satisfied because a second transaction is not present.\n  * **Payment references match:** Cannot be evaluated without a second transaction reference.\n  * **Merchant and amount match:** Cannot be evaluated without a second transaction to compare against.\n\n---\n\n### 4. Missing Information\n* Evidence of a second charge: Only a single transaction (T201) of £65.00 from Amazon appears in the customer's transaction records. There is no record or documentation of a second transaction.\n\n---\n\n### 5. Final Finding\n**INSUFFICIENT_EVIDENCE**"
+            ],
+            "error": null
+        },
+        {
+            "event_id": "9b6b168c-e0ad-499c-947c-ab1f06448fee",
+            "invocation_id": "e-38768476-d83a-49b3-be35-88124181f6db",
+            "agent": "ResolutionAgent",
+            "timestamp": 1798464593.259406,
+            "elapsed_seconds": 23.551,
+            "tool_calls": [],
+            "tool_responses": [],
+            "state_changes": {
+                "resolution": {
+                    "decision": "MANUAL_REVIEW",
+                    "amount_pence": 0,
+                    "justification": "Evidence of the second transaction is missing, as only a single settled transaction of £65.00 (T201) was found in the customer records. Manual review is required to investigate further."
+                }
+            },
+            "text": [
+                "{\"amount_pence\":0,\"decision\":\"MANUAL_REVIEW\",\"justification\":\"Evidence of the second transaction is missing, as only a single settled transaction of £65.00 (T201) was found in the customer records. Manual review is required to investigate further.\"}"
+            ],
+            "error": null
+        },
+        {
+            "event_id": "6dc76f17-5e30-462f-a78c-4f5eb2cb53d8",
+            "invocation_id": "e-38768476-d83a-49b3-be35-88124181f6db",
+            "agent": "FulfilmentAgent",
+            "timestamp": 1798464593.2604659,
+            "elapsed_seconds": 23.552,
+            "tool_calls": [],
+            "tool_responses": [],
+            "state_changes": {
+                "fulfilment_result": {
+                    "status": "REFERRED_FOR_REVIEW",
+                    "executed": false
+                }
+            },
+            "text": [
+                "Fulfilment status: REFERRED_FOR_REVIEW"
+            ],
+            "error": null
+        }
+    ],
+    "execution_status": "completed",
+    "verified_outcome": null,
+    "total_duration_seconds": 23.552,
+    "final_state": {
+        "policy_information": "The complaint category has been identified as a duplicate payment. Here are the relevant policy details:\n\n* **Policy ID:** POL001\n* **Policy Version:** 1.0\n* **Relevant Rules:**\n  * Both payments must be settled.\n  * Payment references must match.\n  * Merchant and amount must match.\n  * Only one duplicate amount may be refunded.\n  * Refunds require approval before execution.",
+        "customer_evidence": "### Customer Transaction Evidence Report\n\n**Customer ID:** C002\n\n#### Retrieved Transactions:\n* **Transaction ID:** T201\n  * **Merchant:** Amazon\n  * **Amount:** £65.00\n  * **Date:** 2026-12-16\n  * **Payment Reference:** PAY002\n  * **Payment Status:** settled\n\n---\n\n#### Missing Information:\n* **Second Charge:** Only one transaction of £65.00 from Amazon was found on record. There is no evidence in the current transaction records of a second charge of £65.00.",
+        "analysis_result": "### 1. Evidence Summary\n* **Customer ID:** C002\n* **Customer Claim:** Charged twice by Amazon for £65.00.\n* **Retrieved Transactions:**\n  * **Transaction ID:** T201\n  * **Merchant:** Amazon\n  * **Amount:** £65.00\n  * **Date:** 2026-12-16\n  * **Payment Reference:** PAY002\n  * **Payment Status:** settled\n\n---\n\n### 2. Policy Requirements\nUnder Policy **POL001** (Version 1.0) for duplicate payments:\n1. Both payments must be settled.\n2. Payment references must match.\n3. Merchant and amount must match.\n4. Only one duplicate amount may be refunded.\n5. Refunds require approval before execution.\n\n---\n\n### 3. Matching and Non-Matching Conditions\n* **Matching Conditions:**\n  * Transaction T201 is settled with merchant Amazon for the amount of £65.00.\n* **Non-Matching / Unverifiable Conditions:**\n  * **Both payments settled:** Cannot be satisfied because a second transaction is not present.\n  * **Payment references match:** Cannot be evaluated without a second transaction reference.\n  * **Merchant and amount match:** Cannot be evaluated without a second transaction to compare against.\n\n---\n\n### 4. Missing Information\n* Evidence of a second charge: Only a single transaction (T201) of £65.00 from Amazon appears in the customer's transaction records. There is no record or documentation of a second transaction.\n\n---\n\n### 5. Final Finding\n**INSUFFICIENT_EVIDENCE**",
+        "resolution": {
+            "decision": "MANUAL_REVIEW",
+            "amount_pence": 0,
+            "justification": "Evidence of the second transaction is missing, as only a single settled transaction of £65.00 (T201) was found in the customer records. Manual review is required to investigate further."
+        },
+        "fulfilment_result": {
+            "status": "REFERRED_FOR_REVIEW",
+            "executed": false
+        }
+    }
+}

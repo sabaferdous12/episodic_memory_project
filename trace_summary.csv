@@ -1,0 +1,4 @@
+trace_id,status,duration,event_count,agent_count,tool_call_count,unique_tools,decision,verified_outcome
+dbfbbcaf-d05a-49ad-aea3-005d19a5452d,completed,15.573,9,5,2,2,RECOMMEND_REFUND,
+93a8d4e5-3ca0-43ea-b3b5-305caaaa328f,completed,23.552,9,5,2,2,MANUAL_REVIEW,
+16dade54-696b-47e0-b26b-a13d86c21123,completed,11.264,9,5,2,2,MANUAL_REVIEW,
